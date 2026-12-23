@@ -1,0 +1,27 @@
+class Solution {
+    public int findTargetSumWays(int[] nums, int target) {
+        int m = nums.length, p = 0, total = 0;
+
+        for(int n : nums) {
+            total += n;
+        }
+
+        if(Math.abs(target) > total || (total + target) % 2 != 0) return 0;
+
+        p = (target + total) / 2;
+
+        int[][] dp = new int[m + 1][p + 1];
+        dp[0][0] = 1;
+
+        for(int i = 1; i <= m; i++) {
+            int ele = nums[i - 1];
+            for(int j = 0; j <= p; j++) {
+                dp[i][j] = dp[i - 1][j];
+                if(j >= ele) {
+                    dp[i][j] += dp[i - 1][j - ele];
+                }
+            }
+        }
+        return dp[m][p];
+    }
+}
